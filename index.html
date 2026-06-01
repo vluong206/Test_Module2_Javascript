@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tra cứu thời tiết trực tuyến_final test javascript_TVC</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="shortcut icon" type="image/x-icon" href="./images/Logotvc_.png" />
+</head>
+
+<body>
+
+
+
+    <div class="container-fluid py-4">
+        <div class="row g-4 min-vh-100 align-items-stretch">
+
+            <div class="col-lg-6 left-panel d-flex flex-column">
+                <div class="weather-card h-100 d-flex flex-column justify-content-between" id="currentCard">
+
+                    <div class="weather-effects">
+                        <div class="rain"></div>
+                        <div class="snow"></div>
+                        <div class="sun"></div>
+                    </div>
+
+                    <div>
+                        <h2 class="text-center text-uppercase text-danger fw-bold mb-4">
+                            <i class="bi bi-geo-alt-fill text-danger floating-cloud"></i> Thời tiết hiện tại
+                        </h2>
+
+                        <div class="text-center position-relative z-index-3">
+                            <h2 id="currentCity">Đang lấy vị trí...</h2>
+                            <p id="currentDate"></p>
+                            <div class="main-weather-icon-wrapper my-3">
+                                <img id="currentIcon" class="main-cloud-animation" src="" alt="Weather Icon">
+                            </div>
+
+                            <h1 id="currentTemp"></h1>
+                            <h4 id="currentDesc"></h4>
+                        </div>
+
+                        <div class="row g-3 mt-4">
+                            <div class="col-md-4">
+                                <div class="info-box">
+                                    <p class="title"><i class="bi bi-thermometer-sun"></i> Nhiệt độ</p>
+                                    <div class="temp-icon">🌡</div>
+                                    <p id="currentFeels">--</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="info-box">
+                                    <p class="title"><i class="bi bi-droplet-fill"></i> Độ ẩm</p>
+                                    <div class="humidity-bar">
+                                        <div id="currentHumidityFill" class="humidity-fill"></div>
+                                    </div>
+                                    <p id="currentHumidity">--</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="info-box">
+                                    <p class="title"><i class="bi bi-wind"></i> Gió</p>
+                                    <div class="wind-circle">
+                                        <i class="bi bi-compass-fill"></i>
+                                    </div>
+                                    <p id="currentWind">--</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chart-box mt-4">
+                        <canvas id="tempChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6 right-panel d-flex flex-column">
+                <div class="weather-card h-100 d-flex flex-column justify-content-between" id="searchCard">
+
+                    <div class="weather-effects">
+                        <div class="rain"></div>
+                        <div class="snow"></div>
+                        <div class="sun"></div>
+                    </div>
+
+                    <div>
+                        <h2 class="text-center mb-4">
+                            <i class="bi bi-search"></i> Nhập địa điểm cần tra cứu
+                        </h2>
+
+                        <div class="input-group mb-4">
+                            <input type="text" id="cityInput" class="form-control"
+                                placeholder="Nhập tên thành phố cần tra (VD: Vinh Long, Tokyo...)">
+                            <button id="searchBtn" class="btn btn-primary">Xem</button>
+                        </div>
+
+                        <div class="text-center position-relative z-index-3">
+                            <h2 id="searchCity">Kết quả tra cứu</h2>
+                            <p id="searchDate"></p>
+
+                            <div id="searchIconWrapper" class="main-weather-icon-wrapper my-3 hide-initially">
+                                <img id="searchIcon" class="main-cloud-animation" src="" alt="Weather Icon">
+                            </div>
+
+                            <h1 id="searchTemp"></h1>
+                            <h4 id="searchDesc"></h4>
+                        </div>
+
+                        <div class="row g-3 mt-4">
+                            <div class="col-md-4">
+                                <div class="info-box">
+                                    <p class="title"><i class="bi bi-thermometer-sun"></i> Cảm giác như</p>
+                                    <div class="temp-icon">🌡</div>
+                                    <p id="searchFeels">--</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="info-box">
+                                    <p class="title"><i class="bi bi-droplet-fill"></i> Độ ẩm</p>
+                                    <div class="humidity-bar">
+                                        <div id="searchHumidityFill" class="humidity-fill"></div>
+                                    </div>
+                                    <p id="searchHumidity">--</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="info-box">
+                                    <p class="title"><i class="bi bi-wind"></i> Gió</p>
+                                    <div class="wind-circle">
+                                        <i class="bi bi-compass-fill"></i>
+                                    </div>
+                                    <p id="searchWind">--</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <footer class="project-footer mt-5 pt-3 text-center">
+                        <hr class="footer-divider">
+                        <div class="footer-logo mb-2">
+                            <img src="./images/logotvc.png" alt="Logo" style="max-height: 50px; width: auto;">
+                        </div>
+                        <p class="mb-1 fw-bold text-warning">
+                            </i> Dự án: Tra cứu thời tiết trực tuyến
+                        </p>
+                        <p class="mb-0 author-info">
+                            <span>Bài báo cáo: <strong>Nhóm 1</strong></span>
+
+
+                        </p>
+                    </footer>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="./js/javascript.js"></script>
+</body>
+
+</html>

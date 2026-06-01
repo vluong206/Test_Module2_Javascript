@@ -1,0 +1,238 @@
+body {
+    background: #0f172a; 
+    color: white; 
+    overflow-x: hidden; 
+    font-family: Arial, sans-serif; 
+    transition: background 0.3s ease; 
+}
+
+/* Định dạng phong cách thiết kế cho khối card thời tiết chính */
+.weather-card {
+    height: 100%;
+    border-radius: 20px; 
+    padding: 30px; 
+    background-size: cover; 
+    background-position: center; 
+    position: relative; 
+    overflow: hidden; 
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); 
+    transition: background-image 0.5s ease-in-out; 
+}
+
+/* Lớp phủ mờ (Overlay) */
+.weather-card::before {
+    content: "";
+    position: absolute;
+    inset: 0; 
+    background: rgba(15, 23, 42, 0.45); 
+    z-index: 1; 
+}
+
+.weather-card * {
+    position: relative;
+    z-index: 2; 
+}
+
+
+.weather-effects {
+    position: absolute;
+    inset: 0;
+    z-index: 1; 
+    pointer-events: none; 
+}
+
+
+.floating-cloud {
+    display: inline-block;
+    animation: floatTitleCloud 3s ease-in-out infinite;
+}
+@keyframes floatTitleCloud {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-3px); }
+    100% { transform: translateY(0px); }
+}
+
+/*  ĐỊNH DẠNG ĐÁM MÂY 3D  */
+.main-weather-icon-wrapper {
+    height: 140px; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.4s ease-in-out;
+}
+
+
+.hide-initially {
+    display: none !important;
+}
+
+.main-cloud-animation {
+    width: 110px; 
+    height: 110px;
+    object-fit: contain;
+    display: inline-block;
+    animation: floatMainCloud 4s ease-in-out infinite; 
+    transition: filter 0.8s ease-in-out; 
+}
+
+
+@keyframes floatMainCloud {
+    0% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(1deg); } 
+    100% { transform: translateY(0px) rotate(0deg); }
+}
+
+
+.info-box {
+    background: rgba(255, 255, 255, 0.12); 
+    padding: 15px;
+    border-radius: 15px;
+    text-align: center;
+    backdrop-filter: blur(10px); 
+    -webkit-backdrop-filter: blur(10px); 
+    border: 1px solid rgba(255, 255, 255, 0.1); 
+    height: 100%; 
+}
+
+.info-box i {
+    font-size: 26px;
+    margin-bottom: 5px;
+    display: inline-block;
+}
+
+.info-box p {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 0;
+}
+
+.info-box p.title {
+    font-size: 14px;
+    font-weight: normal;
+    opacity: 0.8;
+    margin-bottom: 8px;
+}
+
+
+.humidity-bar {
+    width: 100%;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 5px;
+    margin: 10px auto;
+    overflow: hidden;
+}
+
+.humidity-fill {
+    height: 100%;
+    width: 0%; 
+    background: #00d2ff; 
+    border-radius: 5px;
+    transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+.wind-circle {
+    font-size: 20px;
+    margin-bottom: 5px;
+    display: inline-block;
+    animation: spin-compass 4s linear infinite;
+}
+
+@keyframes spin-compass {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+
+.chart-box {
+    background: rgba(15, 23, 42, 0.4); /* Đồng bộ nền biểu đồ tối theo phong cách Modern Vector */
+    padding: 20px;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    max-height: 230px; 
+}
+
+
+.dark-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 999;
+    border: 1px solid #ff6600 !important;
+}
+
+.dark-mode {
+    background: #000000 !important;
+}
+
+/*  HIỆU ỨNG THỜI TIẾT ĐỘNG  */
+
+.sun {
+    position: absolute; 
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff700 30%, #ff8800 100%);
+    box-shadow: 0 0 40px #ffaa00;
+    top: 20px;
+    right: 20px;
+    display: none;
+    animation: spin 20s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.rain {
+    position: absolute; 
+    inset: 0;
+    display: none;
+    background: url('https://raw.githubusercontent.com/Amithraravi/Weather-App/main/images/rain.png');
+    opacity: 0.4; /* Tiết chế độ mờ mượt mà hòa quyện vào nền nghệ thuật mới */
+    animation: rainAnimation 0.4s linear infinite;
+}
+
+@keyframes rainAnimation {
+    0% { background-position: 0px 0px; }
+    100% { background-position: 20px 200px; }
+}
+
+.snow {
+    position: absolute; 
+    inset: 0;
+    display: none;
+    background-image: radial-gradient(white 2px, transparent 3px);
+    background-size: 30px 30px;
+    animation: snowAnimation 10s linear infinite;
+}
+
+@keyframes snowAnimation {
+    from { background-position: 0 0; }
+    to { background-position: 30px 300px; }
+}
+
+/* FOOTER THÔNG TIN TÁC GIẢ (TVC)  */
+
+.project-footer {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.footer-divider {
+    border-top: 1px dashed rgba(255, 255, 255, 0.25);
+    margin-bottom: 15px;
+    opacity: 1;
+}
+
+.author-info strong {
+    color: #ffffff;
+    letter-spacing: 0.5px;
+}
+
+.project-footer:hover {
+    color: rgba(255, 255, 255, 0.95);
+    transition: color 0.3s ease;
+}
